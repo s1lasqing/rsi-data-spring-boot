@@ -79,3 +79,13 @@ fabric.properties
 
 application-prod*.yaml
 Dockerfile.prod*
+
+# SkillRet local runtime
+/local-assets/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.npz
+*.safetensors
