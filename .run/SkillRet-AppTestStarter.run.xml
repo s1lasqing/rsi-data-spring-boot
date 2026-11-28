@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="SkillRet AppTestStarter" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.horsecoder.common.whuTalent.core.test.starter.AppTestStarter" />
+    <module name="core-test" />
+    <option name="VM_PARAMETERS" value="-Dskillret.local=true" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.config.additional-location=file:./config/backend.yml --server.port=33477" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

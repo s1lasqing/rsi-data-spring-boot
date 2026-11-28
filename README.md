@@ -37,7 +37,17 @@ $env:MKL_NUM_THREADS = '4'
 
 产物默认写到 `local-assets/`。已有数据和模型目录时，可在下载、建索引和启动前设置 `$env:SKILLRET_ASSETS`，指向包含 `data/`、`models/` 和 `indexes/` 的目录。已有原实验索引时，把它放在该目录的 `indexes/skillret-full-1024.npz`，可跳过索引构建。原实验索引的 SHA-256 为 `216081a33ac09ba35fa4ddf2f6e8148bde3265d090527f8953eb6af48741e167`。CPU 重建时个别名次可能有数值差异。
 
-## 3. 打包并启动 Java 后端
+## 3. 启动 Java 后端
+
+### IDEA 调试（与课程视频相同的入口）
+
+1. 在 IDEA 打开仓库根 `pom.xml`，等 Maven 同步完成。Project SDK 和 Maven Runner 都选 Java 8。已有课程依赖缓存时，可以将 Maven 的用户设置文件指向本仓库的 `config/maven-offline.xml`，再开启离线模式。
+2. 右上角运行配置选择 **SkillRet AppTestStarter**，点 **Debug**（虫子图标）。它用 `core-test` 的 `AppTestStarter` 启动，默认监听 `33477`。可在 `SkillRetSearchFlow.java` 的 `whole` 方法内打断点。
+3. 启动前端的 PowerShell 中设 `$env:SKILLRET_BACKEND_ORIGIN = 'http://127.0.0.1:33477'`，再执行第 4 节。网页点「运行 A/B」后，A、B 各会进入一次 `whole` 的断点。每次按 **F9** 继续，浏览器会显示排名和指标。
+
+该调试配置用 `-Dskillret.local=true` 加载 H2 演示配置。课程原来的 `AppTestStarter` 启动方式仍用原来的开发数据库配置。首次 Maven 同步需能解析 `core-test` 的测试依赖，包括 `com.h2database:h2:1.4.200`。
+
+### 终端打包启动
 
 新开 PowerShell，进入 `rsi-data-spring-boot` 根目录。将当前终端的 `JAVA_HOME` 设为 Java 8 安装目录并检查 `mvn -v`，再用已有课程依赖离线打包。仓库自带的演示配置用 H2 内存库，后端端口为 `33478`。
 
@@ -56,7 +66,7 @@ $config = ([uri](Resolve-Path 'config/backend.yml').Path).AbsoluteUri
   "--spring.config.additional-location=$config"
 ```
 
-已有正在工作的课程后端环境，也可以用原来的数据库和启动配置重新编译、启动本仓库，把前端的 `SKILLRET_BACKEND_ORIGIN` 设为实际地址。例如后端用 `33477`，前端就设为 `http://127.0.0.1:33477`。IDEA 从根 `pom.xml` 导入，Project SDK 和 Maven Runner 选 Java 8。
+已有正在工作的课程后端环境，也可以用原来的数据库和启动配置重新编译、启动本仓库，把前端的 `SKILLRET_BACKEND_ORIGIN` 设为实际地址。
 
 默认 H2 演示关闭 Eureka。若要让后端同时在学长已有的 Eureka 中显示 `UP`，保持注册中心运行，在上面 Java 命令后加 `--eureka.client.enabled=true`、`--eureka.client.register-with-eureka=true` 和 `--eureka.client.service-url.defaultZone=http://127.0.0.1:19096/eureka/`，按实际端口改地址。
 

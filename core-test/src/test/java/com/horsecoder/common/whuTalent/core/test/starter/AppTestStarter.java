@@ -30,6 +30,11 @@ public class AppTestStarter {
     private static final String ARTIFACT_ID = "core";
 
     public static void main(String[] args) {
+        if (Boolean.getBoolean("skillret.local")) {
+            AppStarter.main(args);
+            return;
+        }
+
         // 启动DB
         startDatabase();
 
