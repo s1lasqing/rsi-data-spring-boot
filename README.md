@@ -13,7 +13,7 @@ git clone https://github.com/s1lasqing/rsi-data-visual.git rsi-data-visual
 git clone --branch skillret-v0.4.14 https://github.com/s1lasqing/rsi-flow.git rsi-flow
 ```
 
-运行环境包括 Java 8、Maven 3.9、Python 3.12、Node.js 24、Yarn 1.22.22 和 pnpm 11.25.0。检查 `mvn -v` 显示 Java 1.8，`python --version` 显示 3.12。如果系统 Python 不是 3.12，可以通过 `uv venv --seed --python 3.12 .venv` 创建下文的虚拟环境。
+运行环境包括 **JDK 8**、Maven 3.9、Python 3.12、Node.js 24、Yarn 1.22.22 和 pnpm 11.25.0。将 `JAVA_HOME` 指向完整 JDK 8，确认 `mvn -v` 显示 Java 1.8，并检查 `$env:JAVA_HOME/lib/tools.jar` 存在，`core-dal` 编译需要这个文件。建议将克隆目录放在 `D:\skillret-lab` 这类英文路径下。`python --version` 应显示 3.12。如果系统 Python 是其他版本，可用 `uv venv --seed --python 3.12 .venv` 创建下文的虚拟环境。
 
 后端需要能解析 `com.horsecoder:auth:0.1.15` 和 `cc.eamon.open:flow-spring-boot-starter:0.4.14` 等 RSI 依赖。如果 Maven 缓存为空，请先配置可访问的 Maven 私服或导入已有依赖缓存。流程引擎源码固定在上游 `93cc223`（`0.4.14`）。当 Maven 已能解析引擎时，`rsi-flow` 源码供浏览。需要装入本地 Maven 缓存时，可在其目录执行 `mvn -B -pl flow-spring-boot-starter -am "-Dmaven.test.skip=true" install`，其余 RSI 私服依赖仍需单独解析。[流程引擎仓库](https://github.com/s1lasqing/rsi-flow)
 
@@ -127,4 +127,4 @@ pnpm dev --hostname 127.0.0.1 --port 3400
 
 `docs/experiments/` 同时提供同名 JSON 指标汇总。报告中引用的 `local-assets/` 路径对应原实验工作目录里的缓存、逐题排名和离线复算脚本。上文第 2～4 节用于启动交互式 RSI 实验。
 
-当前全量指标评估技能检索和是否触发补查。SkillRet 题均有标注技能，技能拒绝调用需要另外构建带拒绝标签的测试集。阶段任务 4 记录验证了本机 IDEA 和浏览器链路。全新设备安装依赖可访问的 Maven 私服或完整缓存，跨设备安装仍待实测。
+当前全量指标评估技能检索和是否触发补查。SkillRet 题均有标注技能，技能拒绝调用需要另外构建带拒绝标签的测试集。阶段任务 4 记录验证了本机 IDEA 和浏览器链路。本次从 GitHub 干净克隆后，使用 JDK 8 和已有 Maven 缓存成功打包，并经 Next.js 开发代理读取 18 道题和执行 A/B。首次跨设备安装仍需验证私服依赖是否可下载。
