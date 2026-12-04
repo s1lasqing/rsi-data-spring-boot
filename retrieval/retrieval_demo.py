@@ -1,4 +1,4 @@
-"""Local SkillRet A/B retrieval for the course rsi-flow runner."""
+"""Local SkillRet retrieval for the course rsi-flow runner."""
 
 import json
 import os
@@ -10,6 +10,7 @@ import bm25s
 import numpy as np
 import torch
 
+from llm_split import plan
 from retrieve import ASSETS, DATA, QUERY_PREFIX, Encoder, read_jsonl
 from search_rules import doc_text, load_qrels, partition, query_metrics, rrf
 
@@ -27,9 +28,8 @@ class Search:
     def __init__(self):
         torch.set_num_threads(4)
         rows = list(read_jsonl(DATA / "skills/test.jsonl"))
-        self.questions = {row["id"]: row["query"] for row in read_jsonl(DATA / "queries/test.jsonl")
-                          if row["id"] in CASES}
-        if self.questions.keys() != CASES.keys():
+        self.questions = {row["id"]: row["query"] for row in read_jsonl(DATA / "queries/test.jsonl")}
+        if not CASES.keys() <= self.questions.keys():
             raise ValueError("Configured cases must exist in SkillRet")
         with np.load(ASSETS / "indexes/skillret-full-1024.npz", allow_pickle=False) as index:
             self.ids = index["ids"]
@@ -60,7 +60,7 @@ class Search:
                 for rank, sid in enumerate(ids[:limit], 1)]
 
     def retrieve(self, case_id, branch):
-        branches = CASES[case_id]["branches"]
+        branches = CASES.get(case_id, {}).get("branches", [])
         if branch == "whole":
             query = self.questions[case_id]
         else:
@@ -70,6 +70,9 @@ class Search:
             if entry is None:
                 raise ValueError("Unknown case branch")
             branch, query = entry["id"], entry["query"]
+        return {**self.search_text(branch, query), "branchCount": len(branches)}
+
+    def search_text(self, branch, query):
         tokens = bm25s.tokenize([query], stopwords="en", show_progress=False,
                                 return_ids=False)[0]
         started = time.perf_counter()
@@ -80,8 +83,15 @@ class Search:
             self.top_from_shards(self.vectors @ vector, 20),
         ], [1, 2], 10)[:10]
         return {"branch": branch, "query": query, "skills": self.rows(ranked, 10),
-                "branchCount": len(branches),
                 "ms": round((time.perf_counter() - started) * 1000)}
+
+    def retrieve_llm(self, case_id, whole):
+        decomposition = plan(self.questions[case_id])
+        branches = [
+            self.search_text(f"llm-{index}", branch["search_query"])
+            for index, branch in enumerate(decomposition["branches"], 1)
+        ]
+        return {**self.rank_and_evaluate(case_id, "LLM", whole, branches), "llm": decomposition}
 
     def score(self, data):
         case_id, variant = data["queryId"], data["variant"]
@@ -90,6 +100,9 @@ class Search:
         requested = [branch["id"] for branch in CASES[case_id]["branches"]] if variant == "B" else []
         if variant not in ("A", "B") or [stage["branch"] for stage in branches] != requested:
             raise ValueError("Each variant must submit its configured search stages")
+        return self.rank_and_evaluate(case_id, variant, whole, branches)
+
+    def rank_and_evaluate(self, case_id, variant, whole, branches):
         stages = [whole, *branches]
 
         def skill_ids(stage):
@@ -138,12 +151,14 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 65536:
                 raise ValueError("Invalid request body length")
             data = json.loads(self.rfile.read(length))
-            if data["queryId"] not in CASES:
+            if data["queryId"] not in search.questions:
                 raise ValueError("Unknown SkillRet case")
             if self.path == "/retrieve":
                 output = search.retrieve(data["queryId"], data["branch"])
             elif self.path == "/score":
                 output = search.score(data)
+            elif self.path == "/retrieve-llm":
+                output = search.retrieve_llm(data["queryId"], data["whole"])
             else:
                 self.send_json(404, {"error": "Unknown API"})
                 return

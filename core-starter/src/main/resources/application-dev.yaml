@@ -13,9 +13,9 @@ spring:
         max-wait: 1000ms
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://dev.database.horsecoder.com:43477/skillTesting-coredev-db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
-    username: root
-    password: 
+    url: ${RSI_JDBC_URL}
+    username: ${RSI_JDBC_USERNAME}
+    password: ${RSI_JDBC_PASSWORD}
     druid:
       driver-class-name: ${spring.datasource.driver-class-name}
       url: ${spring.datasource.url}
@@ -39,7 +39,7 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: http://dev.center.horsecoder.com:32196/eureka
+      defaultZone: ${RSI_EUREKA_URL:http://127.0.0.1:8761/eureka/}
     fetch-registry: true
     registry-fetch-interval-seconds: 8
   instance:

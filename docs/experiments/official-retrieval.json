@@ -1,0 +1,959 @@
+{
+  "official_baseline": {
+    "verified": true,
+    "metrics": {
+      "NDCG@5": 0.7899,
+      "NDCG@10": 0.81044,
+      "NDCG@15": 0.81814,
+      "MAP@5": 0.74067,
+      "MAP@10": 0.75328,
+      "MAP@15": 0.75657,
+      "Recall@5": 0.824,
+      "Recall@10": 0.87625,
+      "Recall@15": 0.90111,
+      "Precision@5": 0.25911,
+      "Precision@10": 0.13985,
+      "Precision@15": 0.09614,
+      "Completeness@5": 0.7097,
+      "Completeness@10": 0.78757,
+      "Completeness@15": 0.82559
+    },
+    "reference": {
+      "Completeness@10": 0.7894,
+      "Recall@10": 0.8774,
+      "NDCG@10": 0.8112
+    },
+    "deltas": {
+      "Completeness@10": -0.0018299999999999983,
+      "Recall@10": -0.0011499999999999844,
+      "NDCG@10": -0.0007599999999999829
+    },
+    "tolerance": 0.002,
+    "queries": 4392,
+    "skills": 6006
+  },
+  "upstream": "9830c5d639147145494868a0a67b69210e213a10",
+  "run_details": {
+    "standard_attention": "PyTorch SDPA default selection",
+    "long_document_attention": "PyTorch SDPA cuDNN, batch size 1",
+    "long_document_min_tokens": 4000,
+    "corpus_encoded_before_long_document_override": 5345
+  },
+  "bootstrap_draws": 10000,
+  "similarity": "cosine, explicit float32 L2 normalization",
+  "unique_queries": 4392,
+  "ranking_rows": 13176,
+  "ds_flash_calls": 0,
+  "groups": {
+    "all": {
+      "metrics": {
+        "O": {
+          "n": 4392,
+          "complete_count": 3459,
+          "Completeness@10": 0.787568306010929,
+          "Recall@10": 0.876252276867032,
+          "NDCG@10": 0.8104446592406644,
+          "mean_supplements": 0.0,
+          "mean_unique_candidates": 10.0,
+          "candidate_complete": 0.787568306010929,
+          "plan_status": {
+            "not_applicable": 4392
+          },
+          "mean_new_top10_skills": 0.0,
+          "mean_gold_added_to_top10": 0.0,
+          "mean_gold_displaced_from_top10": 0.0
+        },
+        "O+B": {
+          "n": 4392,
+          "complete_count": 3502,
+          "Completeness@10": 0.7973588342440802,
+          "Recall@10": 0.8778460837887075,
+          "NDCG@10": 0.8105175645080609,
+          "mean_supplements": 2.569672131147541,
+          "mean_unique_candidates": 24.23087431693989,
+          "candidate_complete": 0.8699908925318761,
+          "plan_status": {
+            "ok": 4302,
+            "fallback": 90
+          },
+          "mean_new_top10_skills": 2.8574681238615667,
+          "mean_gold_added_to_top10": 0.05009107468123861,
+          "mean_gold_displaced_from_top10": 0.034380692167577415
+        },
+        "O+C": {
+          "n": 4392,
+          "complete_count": 3497,
+          "Completeness@10": 0.7962204007285975,
+          "Recall@10": 0.8760625379477848,
+          "NDCG@10": 0.8102641307600172,
+          "mean_supplements": 2.509562841530055,
+          "mean_unique_candidates": 23.802823315118395,
+          "candidate_complete": 0.8677140255009107,
+          "plan_status": {
+            "ok": 4295,
+            "fallback": 97
+          },
+          "mean_new_top10_skills": 2.7488615664845173,
+          "mean_gold_added_to_top10": 0.04781420765027322,
+          "mean_gold_displaced_from_top10": 0.033697632058287796
+        }
+      },
+      "differences": {
+        "O+B − O": {
+          "Completeness@10": {
+            "delta": 0.009790528233151184,
+            "ci95": [
+              0.0025045537340619307,
+              0.017304189435336976
+            ],
+            "win": 165,
+            "lose": 122,
+            "tie": 4105
+          },
+          "Recall@10": {
+            "delta": 0.001593806921675775,
+            "ci95": [
+              -0.0031117182756527015,
+              0.006337279902853665
+            ],
+            "win": 203,
+            "lose": 144,
+            "tie": 4045
+          },
+          "NDCG@10": {
+            "delta": 7.290526739644222e-05,
+            "ci95": [
+              -0.0019106535280604576,
+              0.002063158155610901
+            ],
+            "win": 382,
+            "lose": 519,
+            "tie": 3491
+          }
+        },
+        "O+C − O": {
+          "Completeness@10": {
+            "delta": 0.008652094717668488,
+            "ci95": [
+              0.0015938069216757736,
+              0.015938069216757743
+            ],
+            "win": 159,
+            "lose": 121,
+            "tie": 4112
+          },
+          "Recall@10": {
+            "delta": -0.0001897389192471149,
+            "ci95": [
+              -0.004782369459623564,
+              0.00436399514268366
+            ],
+            "win": 195,
+            "lose": 141,
+            "tie": 4056
+          },
+          "NDCG@10": {
+            "delta": -0.0001805284806480615,
+            "ci95": [
+              -0.0020895797070996976,
+              0.0017490647443193506
+            ],
+            "win": 385,
+            "lose": 504,
+            "tie": 3503
+          }
+        },
+        "O+C − O+B": {
+          "Completeness@10": {
+            "delta": -0.001138433515482696,
+            "ci95": [
+              -0.006375227686703097,
+              0.0038706739526411663
+            ],
+            "win": 66,
+            "lose": 71,
+            "tie": 4255
+          },
+          "Recall@10": {
+            "delta": -0.00178354584092289,
+            "ci95": [
+              -0.0055403764420157865,
+              0.0018594414086217366
+            ],
+            "win": 82,
+            "lose": 89,
+            "tie": 4221
+          },
+          "NDCG@10": {
+            "delta": -0.00025343374804450363,
+            "ci95": [
+              -0.001757543972073517,
+              0.0011884479698122895
+            ],
+            "win": 204,
+            "lose": 174,
+            "tie": 4014
+          }
+        }
+      }
+    },
+    "1": {
+      "metrics": {
+        "O": {
+          "n": 2143,
+          "complete_count": 1972,
+          "Completeness@10": 0.920205319645357,
+          "Recall@10": 0.920205319645357,
+          "NDCG@10": 0.8416998946771684,
+          "mean_supplements": 0.0,
+          "mean_unique_candidates": 10.0,
+          "candidate_complete": 0.920205319645357,
+          "plan_status": {
+            "not_applicable": 2143
+          },
+          "mean_new_top10_skills": 0.0,
+          "mean_gold_added_to_top10": 0.0,
+          "mean_gold_displaced_from_top10": 0.0
+        },
+        "O+B": {
+          "n": 2143,
+          "complete_count": 1947,
+          "Completeness@10": 0.9085394307046197,
+          "Recall@10": 0.9085394307046197,
+          "NDCG@10": 0.8363872012911917,
+          "mean_supplements": 2.4755016332244515,
+          "mean_unique_candidates": 22.775548296780215,
+          "candidate_complete": 0.9454036397573495,
+          "plan_status": {
+            "ok": 2092,
+            "fallback": 51
+          },
+          "mean_new_top10_skills": 2.7428838077461504,
+          "mean_gold_added_to_top10": 0.007932804479701353,
+          "mean_gold_displaced_from_top10": 0.01959869342043864
+        },
+        "O+C": {
+          "n": 2143,
+          "complete_count": 1938,
+          "Completeness@10": 0.9043397106859543,
+          "Recall@10": 0.9043397106859543,
+          "NDCG@10": 0.8351901231182625,
+          "mean_supplements": 2.4269715352309844,
+          "mean_unique_candidates": 22.42370508632758,
+          "candidate_complete": 0.9412039197386841,
+          "plan_status": {
+            "ok": 2101,
+            "fallback": 42
+          },
+          "mean_new_top10_skills": 2.6518898740083996,
+          "mean_gold_added_to_top10": 0.0055996266915538965,
+          "mean_gold_displaced_from_top10": 0.021465235650956604
+        }
+      },
+      "differences": {
+        "O+B − O": {
+          "Completeness@10": {
+            "delta": -0.011665888940737284,
+            "ci95": [
+              -0.018665422305179653,
+              -0.004666355576294913
+            ],
+            "win": 17,
+            "lose": 42,
+            "tie": 2084
+          },
+          "Recall@10": {
+            "delta": -0.011665888940737284,
+            "ci95": [
+              -0.018665422305179653,
+              -0.004666355576294913
+            ],
+            "win": 17,
+            "lose": 42,
+            "tie": 2084
+          },
+          "NDCG@10": {
+            "delta": -0.005312693385976856,
+            "ci95": [
+              -0.007826775897951858,
+              -0.0028250505761359206
+            ],
+            "win": 33,
+            "lose": 102,
+            "tie": 2008
+          }
+        },
+        "O+C − O": {
+          "Completeness@10": {
+            "delta": -0.015865608959402706,
+            "ci95": [
+              -0.022865142323845077,
+              -0.009332711152589827
+            ],
+            "win": 12,
+            "lose": 46,
+            "tie": 2085
+          },
+          "Recall@10": {
+            "delta": -0.015865608959402706,
+            "ci95": [
+              -0.022865142323845077,
+              -0.009332711152589827
+            ],
+            "win": 12,
+            "lose": 46,
+            "tie": 2085
+          },
+          "NDCG@10": {
+            "delta": -0.006509771558906012,
+            "ci95": [
+              -0.008966165788180883,
+              -0.004117907963512491
+            ],
+            "win": 30,
+            "lose": 101,
+            "tie": 2012
+          }
+        },
+        "O+C − O+B": {
+          "Completeness@10": {
+            "delta": -0.004199720018665422,
+            "ci95": [
+              -0.01026598226784881,
+              0.0018665422305179655
+            ],
+            "win": 17,
+            "lose": 26,
+            "tie": 2100
+          },
+          "Recall@10": {
+            "delta": -0.004199720018665422,
+            "ci95": [
+              -0.01026598226784881,
+              0.0018665422305179655
+            ],
+            "win": 17,
+            "lose": 26,
+            "tie": 2100
+          },
+          "NDCG@10": {
+            "delta": -0.0011970781729291565,
+            "ci95": [
+              -0.003364351093553689,
+              0.0009583448008123274
+            ],
+            "win": 39,
+            "lose": 41,
+            "tie": 2063
+          }
+        }
+      }
+    },
+    "2": {
+      "metrics": {
+        "O": {
+          "n": 1703,
+          "complete_count": 1260,
+          "Completeness@10": 0.739870816206694,
+          "Recall@10": 0.857017028772754,
+          "NDCG@10": 0.7951421621147406,
+          "mean_supplements": 0.0,
+          "mean_unique_candidates": 10.0,
+          "candidate_complete": 0.739870816206694,
+          "plan_status": {
+            "not_applicable": 1703
+          },
+          "mean_new_top10_skills": 0.0,
+          "mean_gold_added_to_top10": 0.0,
+          "mean_gold_displaced_from_top10": 0.0
+        },
+        "O+B": {
+          "n": 1703,
+          "complete_count": 1259,
+          "Completeness@10": 0.7392836171462126,
+          "Recall@10": 0.858191426893717,
+          "NDCG@10": 0.7943186262766494,
+          "mean_supplements": 2.588960657662948,
+          "mean_unique_candidates": 24.561362301820317,
+          "candidate_complete": 0.8267762771579565,
+          "plan_status": {
+            "ok": 1674,
+            "fallback": 29
+          },
+          "mean_new_top10_skills": 2.8209042865531413,
+          "mean_gold_added_to_top10": 0.04403992953611274,
+          "mean_gold_displaced_from_top10": 0.04169113329418673
+        },
+        "O+C": {
+          "n": 1703,
+          "complete_count": 1259,
+          "Completeness@10": 0.7392836171462126,
+          "Recall@10": 0.8590722254844392,
+          "NDCG@10": 0.7949889966196442,
+          "mean_supplements": 2.5055783910745744,
+          "mean_unique_candidates": 24.001174398120963,
+          "candidate_complete": 0.829712272460364,
+          "plan_status": {
+            "ok": 1661,
+            "fallback": 42
+          },
+          "mean_new_top10_skills": 2.681738109219025,
+          "mean_gold_added_to_top10": 0.04462712859659425,
+          "mean_gold_displaced_from_top10": 0.040516735173223725
+        }
+      },
+      "differences": {
+        "O+B − O": {
+          "Completeness@10": {
+            "delta": -0.0005871990604815032,
+            "ci95": [
+              -0.013505578391074574,
+              0.011743981209630064
+            ],
+            "win": 60,
+            "lose": 61,
+            "tie": 1582
+          },
+          "Recall@10": {
+            "delta": 0.0011743981209630064,
+            "ci95": [
+              -0.005578391074574281,
+              0.007927187316500293
+            ],
+            "win": 73,
+            "lose": 69,
+            "tie": 1561
+          },
+          "NDCG@10": {
+            "delta": -0.0008235358380922963,
+            "ci95": [
+              -0.003846210033967993,
+              0.002285850670877421
+            ],
+            "win": 178,
+            "lose": 266,
+            "tie": 1259
+          }
+        },
+        "O+C − O": {
+          "Completeness@10": {
+            "delta": -0.0005871990604815032,
+            "ci95": [
+              -0.012918379330593071,
+              0.011743981209630064
+            ],
+            "win": 58,
+            "lose": 59,
+            "tie": 1586
+          },
+          "Recall@10": {
+            "delta": 0.002055196711685261,
+            "ci95": [
+              -0.004411332941867286,
+              0.008514386376981797
+            ],
+            "win": 72,
+            "lose": 65,
+            "tie": 1566
+          },
+          "NDCG@10": {
+            "delta": -0.00015316549509676244,
+            "ci95": [
+              -0.0031663234389244558,
+              0.0028922141758638046
+            ],
+            "win": 179,
+            "lose": 262,
+            "tie": 1262
+          }
+        },
+        "O+C − O+B": {
+          "Completeness@10": {
+            "delta": 0.0,
+            "ci95": [
+              -0.009395184967704051,
+              0.009395184967704051
+            ],
+            "win": 32,
+            "lose": 32,
+            "tie": 1639
+          },
+          "Recall@10": {
+            "delta": 0.0008807985907222549,
+            "ci95": [
+              -0.004403992953611274,
+              0.006165590135055784
+            ],
+            "win": 42,
+            "lose": 39,
+            "tie": 1622
+          },
+          "NDCG@10": {
+            "delta": 0.0006703703429955342,
+            "ci95": [
+              -0.0015762994397824559,
+              0.0030071780930021287
+            ],
+            "win": 102,
+            "lose": 88,
+            "tie": 1513
+          }
+        }
+      }
+    },
+    "3": {
+      "metrics": {
+        "O": {
+          "n": 546,
+          "complete_count": 227,
+          "Completeness@10": 0.4157509157509158,
+          "Recall@10": 0.7637362637362652,
+          "NDCG@10": 0.735499939579504,
+          "mean_supplements": 0.0,
+          "mean_unique_candidates": 10.0,
+          "candidate_complete": 0.4157509157509158,
+          "plan_status": {
+            "not_applicable": 546
+          },
+          "mean_new_top10_skills": 0.0,
+          "mean_gold_added_to_top10": 0.0,
+          "mean_gold_displaced_from_top10": 0.0
+        },
+        "O+B": {
+          "n": 546,
+          "complete_count": 296,
+          "Completeness@10": 0.5421245421245421,
+          "Recall@10": 0.8186813186813202,
+          "NDCG@10": 0.7595068688703907,
+          "mean_supplements": 2.879120879120879,
+          "mean_unique_candidates": 28.912087912087912,
+          "candidate_complete": 0.7087912087912088,
+          "plan_status": {
+            "ok": 536,
+            "fallback": 10
+          },
+          "mean_new_top10_skills": 3.421245421245421,
+          "mean_gold_added_to_top10": 0.23443223443223443,
+          "mean_gold_displaced_from_top10": 0.0695970695970696
+        },
+        "O+C": {
+          "n": 546,
+          "complete_count": 300,
+          "Completeness@10": 0.5494505494505495,
+          "Recall@10": 0.8180708180708195,
+          "NDCG@10": 0.7600757641250692,
+          "mean_supplements": 2.8461538461538463,
+          "mean_unique_candidates": 28.5970695970696,
+          "candidate_complete": 0.6978021978021978,
+          "plan_status": {
+            "ok": 533,
+            "fallback": 13
+          },
+          "mean_new_top10_skills": 3.338827838827839,
+          "mean_gold_added_to_top10": 0.22344322344322345,
+          "mean_gold_displaced_from_top10": 0.06043956043956044
+        }
+      },
+      "differences": {
+        "O+B − O": {
+          "Completeness@10": {
+            "delta": 0.12637362637362637,
+            "ci95": [
+              0.09157509157509157,
+              0.16117216117216118
+            ],
+            "win": 88,
+            "lose": 19,
+            "tie": 439
+          },
+          "Recall@10": {
+            "delta": 0.05494505494505495,
+            "ci95": [
+              0.03968253968253968,
+              0.07020757020757018
+            ],
+            "win": 113,
+            "lose": 33,
+            "tie": 400
+          },
+          "NDCG@10": {
+            "delta": 0.024006929290887834,
+            "ci95": [
+              0.01609943825298794,
+              0.03182568696558893
+            ],
+            "win": 171,
+            "lose": 151,
+            "tie": 224
+          }
+        },
+        "O+C − O": {
+          "Completeness@10": {
+            "delta": 0.1336996336996337,
+            "ci95": [
+              0.0989010989010989,
+              0.1685439560439554
+            ],
+            "win": 89,
+            "lose": 16,
+            "tie": 441
+          },
+          "Recall@10": {
+            "delta": 0.054334554334554336,
+            "ci95": [
+              0.03968253968253967,
+              0.06898656898656899
+            ],
+            "win": 111,
+            "lose": 30,
+            "tie": 405
+          },
+          "NDCG@10": {
+            "delta": 0.02457582454556609,
+            "ci95": [
+              0.017000740722765414,
+              0.032237181488552744
+            ],
+            "win": 176,
+            "lose": 141,
+            "tie": 229
+          }
+        },
+        "O+C − O+B": {
+          "Completeness@10": {
+            "delta": 0.007326007326007326,
+            "ci95": [
+              -0.01282051282051282,
+              0.027472527472527472
+            ],
+            "win": 17,
+            "lose": 13,
+            "tie": 516
+          },
+          "Recall@10": {
+            "delta": -0.0006105006105006104,
+            "ci95": [
+              -0.008547008547008548,
+              0.0073260073260073295
+            ],
+            "win": 23,
+            "lose": 24,
+            "tie": 499
+          },
+          "NDCG@10": {
+            "delta": 0.0005688952546782561,
+            "ci95": [
+              -0.003570196562399736,
+              0.004669791806815607
+            ],
+            "win": 63,
+            "lose": 45,
+            "tie": 438
+          }
+        }
+      }
+    },
+    "exclude_prior48": {
+      "metrics": {
+        "O": {
+          "n": 4344,
+          "complete_count": 3433,
+          "Completeness@10": 0.7902854511970534,
+          "Recall@10": 0.8771869244935554,
+          "NDCG@10": 0.8111117179366176,
+          "mean_supplements": 0.0,
+          "mean_unique_candidates": 10.0,
+          "candidate_complete": 0.7902854511970534,
+          "plan_status": {
+            "not_applicable": 4344
+          },
+          "mean_new_top10_skills": 0.0,
+          "mean_gold_added_to_top10": 0.0,
+          "mean_gold_displaced_from_top10": 0.0
+        },
+        "O+B": {
+          "n": 4344,
+          "complete_count": 3471,
+          "Completeness@10": 0.7990331491712708,
+          "Recall@10": 0.878184468999387,
+          "NDCG@10": 0.8108693820523762,
+          "mean_supplements": 2.5667587476979743,
+          "mean_unique_candidates": 24.206721915285453,
+          "candidate_complete": 0.8703959484346224,
+          "plan_status": {
+            "ok": 4254,
+            "fallback": 90
+          },
+          "mean_new_top10_skills": 2.853130755064457,
+          "mean_gold_added_to_top10": 0.048112338858195214,
+          "mean_gold_displaced_from_top10": 0.03383977900552486
+        },
+        "O+C": {
+          "n": 4344,
+          "complete_count": 3463,
+          "Completeness@10": 0.7971915285451197,
+          "Recall@10": 0.8762661141804796,
+          "NDCG@10": 0.8105878844383002,
+          "mean_supplements": 2.5064456721915285,
+          "mean_unique_candidates": 23.77417127071823,
+          "candidate_complete": 0.8685543278084714,
+          "plan_status": {
+            "ok": 4247,
+            "fallback": 97
+          },
+          "mean_new_top10_skills": 2.7435543278084715,
+          "mean_gold_added_to_top10": 0.04604051565377532,
+          "mean_gold_displaced_from_top10": 0.03360957642725598
+        }
+      },
+      "differences": {
+        "O+B − O": {
+          "Completeness@10": {
+            "delta": 0.008747697974217311,
+            "ci95": [
+              0.0013812154696132596,
+              0.016114180478821363
+            ],
+            "win": 158,
+            "lose": 120,
+            "tie": 4066
+          },
+          "Recall@10": {
+            "delta": 0.0009975445058317991,
+            "ci95": [
+              -0.003683241252302031,
+              0.005717656537753207
+            ],
+            "win": 194,
+            "lose": 142,
+            "tie": 4008
+          },
+          "NDCG@10": {
+            "delta": -0.0002423358842411451,
+            "ci95": [
+              -0.0022030279875713526,
+              0.0017457088364861483
+            ],
+            "win": 370,
+            "lose": 514,
+            "tie": 3460
+          }
+        },
+        "O+C − O": {
+          "Completeness@10": {
+            "delta": 0.006906077348066298,
+            "ci95": [
+              -0.00023020257826887776,
+              0.014042357274401476
+            ],
+            "win": 150,
+            "lose": 120,
+            "tie": 4074
+          },
+          "Recall@10": {
+            "delta": -0.0009208103130755056,
+            "ci95": [
+              -0.005602555248618792,
+              0.003721608348680165
+            ],
+            "win": 186,
+            "lose": 140,
+            "tie": 4018
+          },
+          "NDCG@10": {
+            "delta": -0.0005238334983179674,
+            "ci95": [
+              -0.0025102615931334137,
+              0.0014107345598400162
+            ],
+            "win": 373,
+            "lose": 499,
+            "tie": 3472
+          }
+        },
+        "O+C − O+B": {
+          "Completeness@10": {
+            "delta": -0.001841620626151013,
+            "ci95": [
+              -0.007136279926335175,
+              0.003453038674033149
+            ],
+            "win": 62,
+            "lose": 70,
+            "tie": 4212
+          },
+          "Recall@10": {
+            "delta": -0.0019183548189073052,
+            "ci95": [
+              -0.0057166973603437685,
+              0.001841620626151013
+            ],
+            "win": 78,
+            "lose": 86,
+            "tie": 4180
+          },
+          "NDCG@10": {
+            "delta": -0.0002814976140768225,
+            "ci95": [
+              -0.0017908667071885335,
+              0.0012334144002936016
+            ],
+            "win": 200,
+            "lose": 169,
+            "tie": 3975
+          }
+        }
+      }
+    },
+    "both_valid": {
+      "metrics": {
+        "O": {
+          "n": 4232,
+          "complete_count": 3334,
+          "Completeness@10": 0.7878071833648393,
+          "Recall@10": 0.8768903591682431,
+          "NDCG@10": 0.8103543094960285,
+          "mean_supplements": 0.0,
+          "mean_unique_candidates": 10.0,
+          "candidate_complete": 0.7878071833648393,
+          "plan_status": {
+            "not_applicable": 4232
+          },
+          "mean_new_top10_skills": 0.0,
+          "mean_gold_added_to_top10": 0.0,
+          "mean_gold_displaced_from_top10": 0.0
+        },
+        "O+B": {
+          "n": 4232,
+          "complete_count": 3375,
+          "Completeness@10": 0.7974952741020794,
+          "Recall@10": 0.8781899810964092,
+          "NDCG@10": 0.8103091978056153,
+          "mean_supplements": 2.6207466918714557,
+          "mean_unique_candidates": 24.50070888468809,
+          "candidate_complete": 0.872164461247637,
+          "plan_status": {
+            "ok": 4232
+          },
+          "mean_new_top10_skills": 2.9146975425330814,
+          "mean_gold_added_to_top10": 0.05103969754253308,
+          "mean_gold_displaced_from_top10": 0.03568052930056711
+        },
+        "O+C": {
+          "n": 4232,
+          "complete_count": 3372,
+          "Completeness@10": 0.7967863894139886,
+          "Recall@10": 0.8766934467548841,
+          "NDCG@10": 0.8101457158043581,
+          "mean_supplements": 2.5621455576559544,
+          "mean_unique_candidates": 24.097589792060493,
+          "candidate_complete": 0.8705103969754253,
+          "plan_status": {
+            "ok": 4232
+          },
+          "mean_new_top10_skills": 2.8034026465028354,
+          "mean_gold_added_to_top10": 0.04914933837429111,
+          "mean_gold_displaced_from_top10": 0.03449905482041588
+        }
+      },
+      "differences": {
+        "O+B − O": {
+          "Completeness@10": {
+            "delta": 0.009688090737240076,
+            "ci95": [
+              0.0018903591682419667,
+              0.017485822306238186
+            ],
+            "win": 163,
+            "lose": 122,
+            "tie": 3947
+          },
+          "Recall@10": {
+            "delta": 0.0012996219281663525,
+            "ci95": [
+              -0.0035838059231253962,
+              0.006143667296786381
+            ],
+            "win": 199,
+            "lose": 144,
+            "tie": 3889
+          },
+          "NDCG@10": {
+            "delta": -4.5111690413090186e-05,
+            "ci95": [
+              -0.0020351333161155905,
+              0.0019781812420853334
+            ],
+            "win": 378,
+            "lose": 513,
+            "tie": 3341
+          }
+        },
+        "O+C − O": {
+          "Completeness@10": {
+            "delta": 0.008979206049149339,
+            "ci95": [
+              0.0014177693761814741,
+              0.0165406427221172
+            ],
+            "win": 158,
+            "lose": 120,
+            "tie": 3954
+          },
+          "Recall@10": {
+            "delta": -0.000196912413358537,
+            "ci95": [
+              -0.005001575299306872,
+              0.004607750472589789
+            ],
+            "win": 194,
+            "lose": 140,
+            "tie": 3898
+          },
+          "NDCG@10": {
+            "delta": -0.00020859369167113386,
+            "ci95": [
+              -0.002183518208075779,
+              0.0017922750980901671
+            ],
+            "win": 383,
+            "lose": 501,
+            "tie": 3348
+          }
+        },
+        "O+C − O+B": {
+          "Completeness@10": {
+            "delta": -0.0007088846880907373,
+            "ci95": [
+              -0.006143667296786389,
+              0.004489603024574669
+            ],
+            "win": 65,
+            "lose": 68,
+            "tie": 4099
+          },
+          "Recall@10": {
+            "delta": -0.0014965343415248896,
+            "ci95": [
+              -0.0052772526780088215,
+              0.0022448015122873343
+            ],
+            "win": 81,
+            "lose": 84,
+            "tie": 4067
+          },
+          "NDCG@10": {
+            "delta": -0.000163482001258044,
+            "ci95": [
+              -0.001657731865135807,
+              0.0013195010247007237
+            ],
+            "win": 196,
+            "lose": 167,
+            "tie": 3869
+          }
+        }
+      }
+    }
+  }
+}

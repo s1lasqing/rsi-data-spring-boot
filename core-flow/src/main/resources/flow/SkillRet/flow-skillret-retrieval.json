@@ -133,6 +133,34 @@
       ]
     },
     {
+      "id": "SEARCH_LLM",
+      "type": "event",
+      "title": "LLM 需求拆分与补查",
+      "reference": "SKILLRET_SEARCH_LLM",
+      "params": [
+        {
+          "name": "queryId",
+          "title": "queryId",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "name": "wholeJson",
+          "title": "wholeJson",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "title": "result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
       "id": "SEARCH_COMPARE",
       "type": "event",
       "title": "合并排名及评测",
@@ -201,6 +229,11 @@
       "condition": "mode==1"
     },
     {
+      "source": "SEARCH_WHOLE",
+      "target": "SEARCH_LLM",
+      "condition": "mode==2"
+    },
+    {
       "source": "SEARCH_FIRST",
       "target": "SEARCH_SECOND"
     },
@@ -217,6 +250,10 @@
     {
       "source": "SEARCH_THIRD",
       "target": "SEARCH_COMPARE"
+    },
+    {
+      "source": "SEARCH_LLM",
+      "target": "end"
     },
     {
       "source": "SEARCH_COMPARE",
